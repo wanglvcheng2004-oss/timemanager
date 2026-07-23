@@ -400,9 +400,14 @@ function App() {
 
   function finishReport() {
     if (!draftSession || !currentDraftProject || !currentDraftEvent) return;
-    if ((reportResult === "已完成一部分" || reportResult === "已完成") && !reportSummary.trim()) return;
-    if (reportResult === "已完成一部分" && !reportNextStep.trim()) return;
-    if (reportResult === "不再进行" && !reportReason.trim()) return;
+    if ((reportResult === "已完成一部分" || reportResult === "已完成") && !reportSummary.trim()) {
+      flash("先写一下这次完成了什么。");
+      return;
+    }
+    if (reportResult === "不再进行" && !reportReason.trim()) {
+      flash("先写一下不再进行的原因。");
+      return;
+    }
     const stamp = nowIso();
     const snapshot = getTimerSnapshot(draftSession);
     const summary = reportSummary.trim() || reportReason.trim() || "本次工作已记录。";
@@ -713,7 +718,7 @@ function App() {
           {(reportResult === "已完成" || reportResult === "已完成一部分") && (
             <>
               <label>这次完成了什么？<textarea value={reportSummary} onChange={(event) => setReportSummary(event.target.value)} /></label>
-              {reportResult === "已完成一部分" && <label>下一步是什么？<textarea value={reportNextStep} onChange={(event) => setReportNextStep(event.target.value)} /></label>}
+              {reportResult === "已完成一部分" && <label>下一步是什么？可选<textarea value={reportNextStep} onChange={(event) => setReportNextStep(event.target.value)} /></label>}
               {reportResult === "已完成" && <label>成果位置，可选<input value={reportArtifact} onChange={(event) => setReportArtifact(event.target.value)} /></label>}
             </>
           )}
